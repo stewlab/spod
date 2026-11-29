@@ -380,7 +380,7 @@ func startProcess(cont *libcontainer.Container, p *libcontainer.Process, io IO, 
 			parent.Close()
 			child.Close()
 			th.Close()
-			return nil, err
+			return nil, wrapStartErr(err)
 		}
 		child.Close()
 		if err := th.recv(parent); err != nil {
@@ -393,7 +393,7 @@ func startProcess(cont *libcontainer.Container, p *libcontainer.Process, io IO, 
 	}
 	p.Stdin, p.Stdout, p.Stderr = io.Stdin, io.Stdout, io.Stderr
 	if err := cont.Run(p); err != nil {
-		return nil, err
+		return nil, wrapStartErr(err)
 	}
 	return nil, nil
 }
